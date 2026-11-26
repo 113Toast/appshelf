@@ -215,6 +215,17 @@
       box-shadow: 0 10px 24px rgba(44, 42, 41, 0.08);
     }
 
+    .book-card.is-disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: #F7F5F2;
+    }
+
+    .book-card.is-disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
     .book-top {
       display: flex;
       justify-content: space-between;
@@ -331,7 +342,6 @@
   <script>
     // ================= 設定區 =================
     const CONFIG = {
-      // 貼上步驟二部署的 Apps Script 網址（結尾為 /exec）
       API_URL: "https://script.google.com/macros/s/AKfycbxL3Tb0ZS4IfP9M8cXK2TvZUaOVzNfU8qARLI91sygtzzV2VQOzZ06rX1WQCIzwgjYFlQ/exec",
       // 選填：貼上共用試算表網址，網頁右上角會顯示「編輯試算表」按鈕
       SHEET_EDIT_URL: ""
@@ -432,7 +442,6 @@
         return;
       }
 
-      // 依分類分組，每一組就是一層書架
       const grouped = filtered.reduce((acc, item) => {
         const cat = item.分類 || "未分類";
         if (!acc[cat]) acc[cat] = [];
@@ -447,11 +456,17 @@
             <span class="shelf-count">${items.length}</span>
           </div>
           <div class="shelf-grid">
-            ${items.map(item => `
-              <a class="book-card"
-                 href="${escapeHtml(item.網址)}"
-                 target="_blank"
-                 rel="noopener noreferrer"
+            ${items.map(item => {
+              const statusText = (item.狀態 || "已上線").trim();
+              const isOnline = statusText === "已上線";
+              const tag = isOnline ? "a" : "div";
+              const linkAttrs = isOnline
+                ? `href="${escapeHtml(item.網址)}" target="_blank" rel="noopener noreferrer"`
+                : `aria-disabled="true"`;
+
+              return `
+              <${tag} class="book-card ${isOnline ? "" : "is-disabled"}"
+                 ${linkAttrs}
                  style="--book-color: ${escapeHtml(item.色系 || '#C86D51')}">
                 <div>
                   <div class="book-top">
@@ -462,13 +477,14 @@
                 </div>
                 <div class="book-meta">
                   <span class="status-tag">
-                    <span class="status-dot ${getStatusClass(item.狀態 || "")}"></span>
-                    ${escapeHtml(item.狀態 || "已上線")}
+                    <span class="status-dot ${getStatusClass(statusText)}"></span>
+                    ${escapeHtml(statusText)}
                   </span>
                   <span>${escapeHtml(item.負責人 || "")}</span>
                 </div>
-              </a>
-            `).join("")}
+              </${tag}>
+              `;
+            }).join("")}
           </div>
         </section>
       `).join("");
