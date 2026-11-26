@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>專案工具書櫃</title>
+  
+  <!-- PWA 設定 -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#C86D51" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -324,7 +332,7 @@
     // ================= 設定區 =================
     const CONFIG = {
       // 貼上步驟二部署的 Apps Script 網址（結尾為 /exec）
-      API_URL: "https://script.google.com/macros/s/AKfycbxL3Tb0ZS4IfP9M8cXK2TvZUaOVzNfU8qARLI91sygtzzV2VQOzZ06rX1WQCIzwgjYFlQ/exec",
+      API_URL: "請貼上你的_APPS_SCRIPT_網址",
       // 選填：貼上共用試算表網址，網頁右上角會顯示「編輯試算表」按鈕
       SHEET_EDIT_URL: ""
     };
@@ -468,6 +476,15 @@
 
     searchInput.addEventListener("input", renderShelves);
     loadTools();
+
+    // 註冊 PWA Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.log("SW 註冊失敗:", err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
