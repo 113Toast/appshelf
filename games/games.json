@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "url": "https://night-market-brawl.imtoast.workers.dev/",
+    "name": "手搖飲夜市大亂鬥",
+    "desc": "一到四個人顧一攤，在打烊前把手搖飲做完。",
+    "cover": "",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://manor-diary.imtoast.workers.dev/",
+    "name": "莊園日記",
+    "desc": "",
+    "cover": "",
+    "added": "2026-12-31"
+  }
+]
