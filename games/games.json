@@ -1,5 +1,53 @@
 [
   {
+    "url": "https://www.samaote.com/game/55man/",
+    "name": "55 MAN 手搖飲模擬器",
+    "desc": "It’s 3 p.m. in Taiwan and 33 people are waiting for bubble tea. Your coworker is picking his nose. He wants a drink, too. Choose English, Taiwanese Mandarin, Japanese or Korean voices with matching subtitles.",
+    "cover": "https://www.samaote.com/media/share/55man.jpg",
+    "author": "Sam Aoteman",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://jetsim-3do.pages.dev/",
+    "name": "JetSim",
+    "desc": "Free 3D jet flight simulator, no installation. 25 aircraft, 8 maps, air refuelling, carrier landings and air combat. Keyboard, mouse, gamepad or phone. 免安裝的戰機飛行模擬，中文與英文。",
+    "cover": "https://jetsim-3do.pages.dev/cover.jpg",
+    "author": "未知",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://enyu913-3dvolleyball.static.hf.space/index.html",
+    "name": "VOLLEYBALL 3D 排球",
+    "desc": "手機就能玩的 3D 排球：沙灘排球 2v2、室內排球 6v6，還可以跟朋友連線對打。",
+    "cover": "https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/Enyu913/3Dvolleyball.png",
+    "author": "Enyu Chen",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://taipei-main-station.pages.dev/",
+    "name": "台北車站 BL12 月台漫遊",
+    "desc": "第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。",
+    "cover": "https://taipei-main-station.pages.dev/bl12-b3.jpg",
+    "author": "未知",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://dawn-fog-ce10.taiwanrailwaysimulation.workers.dev/?v=1.413",
+    "name": "台灣鐵道模擬",
+    "desc": "",
+    "cover": "",
+    "author": "未知",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.sunnu.co/pages/map?game=rally&r=1879",
+    "name": "孫女冷門地圖 Rally",
+    "desc": "收錄普通女子孫女親自走訪的台灣冷門景點，透過互動地圖探索特色景點、查看影片介紹，尋找下一個出遊目的地。",
+    "cover": "https://img.shoplineapp.com/media/image_clips/6a670bd3566a55a11d941ac2/original.png?1785138131=&owner_id=6a38e6f1f8d98800384eac49",
+    "author": "孫女 SUNNÜ",
+    "added": "2026-12-31"
+  },
+  {
     "url": "https://night-market-brawl.imtoast.workers.dev/",
     "name": "手搖飲夜市大亂鬥",
     "desc": "一到四個人顧一攤，在打烊前把手搖飲做完。",
@@ -7,10 +55,34 @@
     "added": "2026-12-31"
   },
   {
+    "url": "https://station-yard.vercel.app/",
+    "name": "準點！鐵道調度員",
+    "desc": "在台灣、日本、韓國、中國、香港 125 個真實車站當號誌員，決定每一列車進哪個月台。免下載，打開網頁就能玩。",
+    "cover": "https://station-yard.vercel.app/og.png?v=392",
+    "author": "未知",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://taipei-gta.vercel.app/",
+    "name": "臺北狂飆",
+    "desc": "《臺北狂飆》免費、免下載的開放世界臺北遊戲：打開瀏覽器就能騎機車穿梭西門町、夜市、臺北101 與捷運站，電腦手機都能玩。TAIPEI RUSH: a free open-world Taipei game you play right in your browser.",
+    "cover": "https://www.taipei-rush.app/og/taipei.jpg",
+    "author": "aicodewithme",
+    "added": "2026-12-31"
+  },
+  {
     "url": "https://manor-diary.imtoast.workers.dev/",
     "name": "莊園日記",
     "desc": "",
     "cover": "",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://railisland.tw/",
+    "name": "軌島",
+    "desc": "台鐵、高鐵、捷運與輕軌列車依官方時刻表與即時資料在地圖上跑動，可查車站班次、捷運路線與台鐵誤點。軌島 railisland.tw，一張會動的台灣鐵道地圖。",
+    "cover": "https://railisland.tw/og-1200x630.png",
+    "author": "未知",
     "added": "2026-12-31"
   }
 ]
