@@ -1,4 +1,4 @@
-const CACHE_NAME = "bookshelf-v1";
+const CACHE_NAME = "bookshelf-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -27,8 +27,10 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
+  // 自己網站的檔案每次都確認有沒有新版，避免更新後還看到舊畫面
+  const sameOrigin = new URL(event.request.url).origin === self.location.origin;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, sameOrigin ? { cache: "no-cache" } : undefined)
       .then((res) => {
         const resClone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, resClone));

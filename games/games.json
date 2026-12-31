@@ -51,7 +51,7 @@
     "url": "https://night-market-brawl.imtoast.workers.dev/",
     "name": "手搖飲夜市大亂鬥",
     "desc": "一到四個人顧一攤，在打烊前把手搖飲做完。",
-    "cover": "",
+    "cover": "covers/night-market-brawl.webp",
     "added": "2026-12-31"
   },
   {
@@ -73,8 +73,8 @@
   {
     "url": "https://manor-diary.imtoast.workers.dev/",
     "name": "莊園日記",
-    "desc": "",
-    "cover": "",
+    "desc": "爺爺退休去環島，把整座農場留給你。種菜、養牛、接訂單，慢慢把莊園經營起來。",
+    "cover": "covers/manor-diary.webp",
     "added": "2026-12-31"
   },
   {
