@@ -3,7 +3,7 @@
     "url": "https://www.samaote.com/game/55man/",
     "name": "55 MAN",
     "desc": "做 33 杯手搖飲",
-    "cover": "🥤",
+    "cover": "covers/55-man.webp",
     "author": "Sam Aoteman",
     "added": "2026-12-31"
   },
@@ -11,7 +11,7 @@
     "url": "https://jetsim-3do.pages.dev/",
     "name": "JetSim",
     "desc": "開戰機，打空戰",
-    "cover": "✈️",
+    "cover": "covers/jetsim.webp",
     "author": "未知",
     "added": "2026-12-31"
   },
@@ -19,7 +19,7 @@
     "url": "https://enyu913-3dvolleyball.static.hf.space/index.html",
     "name": "VOLLEYBALL",
     "desc": "沙灘和室內排球對戰",
-    "cover": "🏐",
+    "cover": "covers/volleyball.webp",
     "author": "Enyu Chen",
     "added": "2026-12-31"
   },
@@ -27,7 +27,7 @@
     "url": "https://taipei-main-station.pages.dev/",
     "name": "台北車站月台漫遊",
     "desc": "末班車後的月台探險",
-    "cover": "🔦",
+    "cover": "covers/taipei-main-station.webp",
     "author": "未知",
     "added": "2026-12-31"
   },
@@ -35,7 +35,7 @@
     "url": "https://dawn-fog-ce10.taiwanrailwaysimulation.workers.dev/?v=1.413",
     "name": "台灣鐵道模擬",
     "desc": "自己開台灣的火車",
-    "cover": "🚂",
+    "cover": "covers/taiwan-rail-sim.webp",
     "author": "未知",
     "added": "2026-12-31"
   },
@@ -43,7 +43,7 @@
     "url": "https://www.sunnu.co/pages/map?game=rally&r=1879",
     "name": "孫女冷門地圖 Rally",
     "desc": "台灣冷門景點地圖",
-    "cover": "🗺️",
+    "cover": "covers/sunnu.webp",
     "author": "孫女 SUNNÜ",
     "added": "2026-12-31"
   },
@@ -58,7 +58,7 @@
     "url": "https://station-yard.vercel.app/",
     "name": "準點！鐵道調度員",
     "desc": "決定列車進哪個月台",
-    "cover": "🚦",
+    "cover": "covers/station-yard.webp",
     "author": "未知",
     "added": "2026-12-31"
   },
@@ -66,7 +66,7 @@
     "url": "https://taipei-gta.vercel.app/",
     "name": "臺北狂飆",
     "desc": "騎機車闖蕩台北",
-    "cover": "🛵",
+    "cover": "covers/taipei-rush.webp",
     "author": "aicodewithme",
     "added": "2026-12-31"
   },
@@ -78,10 +78,17 @@
     "added": "2026-12-31"
   },
   {
+    "url": "https://claude.ai/artifact/XxsBLjZSVJ4Wb6KEKRi8eW",
+    "name": "藥學題目冒險",
+    "desc": "打怪複習藥學題",
+    "cover": "covers/pharm-quest.webp",
+    "added": "2026-12-31"
+  },
+  {
     "url": "https://railisland.tw/",
     "name": "軌島",
     "desc": "台灣列車即時地圖",
-    "cover": "🚉",
+    "cover": "covers/railisland.webp",
     "author": "未知",
     "added": "2026-12-31"
   }
