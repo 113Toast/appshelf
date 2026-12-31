@@ -3,440 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>專案工具書櫃</title>
+  <title>吐司書櫃</title>
   
   <!-- PWA 設定 -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#C86D51" />
+  <meta name="theme-color" content="#F6B93B" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --text-main: #2C2A29;
-      --text-sub: #6E6A66;
-      --accent: #C86D51;
-      --shelf-wood: #E5DDD3;
-      --shelf-shadow: #D5C8B8;
-      --border: #ECE6DE;
-      --radius: 10px;
+      --butter: #F6B93B;
+      --ink: #38231A;
+      --ink-soft: #6F5A4A;
+      --heading: #955010;
+      --quiet: #F4EFE8;
+      --display: "Huninn", "Noto Sans TC", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
+      background: #FFF;
+      color: var(--ink);
+      line-height: 1.5;
       min-height: 100vh;
-      padding: 40px 20px 80px;
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    button, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid #1F5C8B; outline-offset: 3px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
-    /* Header */
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 32px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
+    header { background: var(--butter); }
+    header .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+    .title-group { padding: 26px 0 20px; }
+    h1 { font: 400 clamp(2.4rem, 8vw, 3.3rem)/1.2 var(--display); }
+    .btn-sheet { color: var(--ink); font-size: 0.9rem; }
 
-    .title-group h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
+    /* 小吐司坐在標題區的邊緣，腳垂下來 */
+    .toast { flex: none; width: clamp(92px, 22vw, 116px); margin-bottom: -16px; }
+    .toast svg { display: block; width: 100%; }
 
-    .title-group p {
-      color: var(--text-sub);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn-sheet {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-main);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn-sheet:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 36px;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-sub);
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-
-    .pill:hover {
-      border-color: var(--accent);
-      color: var(--text-main);
-    }
-
-    .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFF;
-      font-weight: 500;
-    }
-
-    .search-box {
-      position: relative;
-      min-width: 240px;
-      flex: 0 1 280px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    /* Bookshelf Section */
-    .shelf-section {
-      margin-bottom: 44px;
-    }
-
-    .shelf-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .shelf-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .shelf-count {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      background: var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-      padding-bottom: 22px;
-      border-bottom: 10px solid var(--shelf-wood);
-      box-shadow: 0 6px 0 -2px var(--shelf-shadow);
-      border-radius: 0 0 4px 4px;
-    }
-
-    /* Book Card */
-    .book-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--book-color, var(--accent));
-      border-radius: 4px var(--radius) var(--radius) 4px;
-      padding: 18px 18px 14px;
-      text-decoration: none;
-      color: inherit;
-      min-height: 148px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .book-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(44, 42, 41, 0.08);
-    }
-
-    .book-card.is-disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      background: #F7F5F2;
-    }
-
-    .book-card.is-disabled:hover {
-      transform: none;
-      box-shadow: none;
-    }
-
-    .book-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .book-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .badge-platform {
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: #F3EFEA;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
-    .book-desc {
-      font-size: 0.86rem;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .book-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4E9A6F;
-    }
-
-    .status-dot.dev {
-      background: #D99B26;
-    }
-
-    .status-dot.archived {
-      background: #A09B95;
-    }
-
-    .state-message {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-sub);
-      font-size: 0.95rem;
-    }
-
-    /* 工具／遊戲切換 */
-    .tabs {
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      margin-bottom: 20px;
-      background: var(--border);
-      border-radius: 12px;
-      max-width: 360px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; padding: 28px 0 0; }
+    .tabs { display: flex; gap: 8px; flex: 1 1 260px; }
 
     .tab {
       flex: 1;
-      min-height: 44px;
+      min-height: 46px;
       border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-sub);
-      font: inherit;
-      font-weight: 500;
+      border-radius: 23px;
+      background: var(--quiet);
+      font: 400 1.15rem var(--display);
       cursor: pointer;
     }
 
-    .tab[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--text-main);
-      font-weight: 700;
+    .tab[aria-pressed="true"] { background: var(--ink); color: #FFF; }
+
+    .search-box { flex: 1 1 260px; }
+
+    .search-box input {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 18px;
+      border: 2px solid var(--quiet);
+      border-radius: 23px;
+      background: #FFF;
     }
 
-    .tab:focus-visible, .game-card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .search-box input::placeholder { color: var(--ink-soft); opacity: 1; }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+
+    .pill {
+      min-height: 38px;
+      padding: 4px 15px;
+      border: 2px solid var(--quiet);
+      border-radius: 19px;
+      background: #FFF;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    /* 遊戲卡片 */
-    .game-grid {
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
-    }
+    .pill.active { background: #FFE9B8; border-color: #FFE9B8; }
 
-    .game-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-    }
+    main { padding-bottom: 64px; }
+    .shelf-section { padding-top: 26px; }
+    .shelf-title { font: 400 1.2rem var(--display); color: var(--heading); }
 
-    .game-cover {
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 0 32px; }
+
+    .item { display: flex; gap: 16px; align-items: center; padding: 10px 0; color: inherit; text-decoration: none; }
+
+    .pic {
       position: relative;
-      aspect-ratio: 4 / 3;
+      flex: none;
+      width: 124px;
+      height: 86px;
+      border-radius: 14px;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      background: var(--book-color);
-      color: #FFF;
-      font-size: 2.6rem;
-      font-weight: 700;
+      background:
+        radial-gradient(circle at var(--x1) var(--y1), rgba(255,255,255,.5) 0 38px, transparent 39px),
+        radial-gradient(circle at var(--x2) var(--y2), rgba(255,255,255,.35) 0 26px, transparent 27px),
+        var(--tile);
+      font-size: 3rem;
+      line-height: 1;
+      transition: transform .15s ease;
     }
 
-    .game-cover img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    a.item:hover .pic { transform: scale(1.05); }
+    .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-    .game-info { padding: 10px 12px 12px; }
+    .item h3 { font: 400 1.25rem/1.3 var(--display); overflow-wrap: anywhere; }
+    .item p { font-size: 0.97rem; color: var(--ink-soft); }
+    .small { font-size: 0.82rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .item.is-disabled .pic { filter: grayscale(1); opacity: .6; }
 
-    .game-info h3 {
-      font-size: 0.95rem;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
+    .state-message { padding: 64px 0; text-align: center; color: var(--ink-soft); }
+    .demo-banner { margin-top: 28px; padding: 10px 16px; border-radius: 12px; background: #FFE9B8; font-size: 0.9rem; }
 
-    .game-author {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      overflow-wrap: anywhere;
-    }
-
-    .game-info p {
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: var(--text-sub);
-      margin-top: 2px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .demo-banner {
-      background: #FDF3EE;
-      border: 1px solid #F0D2C5;
-      color: #9A4A32;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 24px;
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <header>
+    <div class="wrap">
       <div class="title-group">
-        <h1>工具書櫃</h1>
-        <p>團隊網頁程式與 Apps Script 專案總覽</p>
+        <h1>吐司書櫃</h1>
+        <p>好用的、好玩的，都收在這裡</p>
+        <a id="sheetLink" class="btn-sheet" href="#" target="_blank" rel="noopener" style="display: none;">編輯試算表</a>
       </div>
-      <div class="header-actions">
-        <a id="sheetLink" class="btn-sheet" href="#" target="_blank" rel="noopener" style="display: none;">
-          ✎ 編輯試算表
-        </a>
+      <div class="toast" aria-hidden="true">
+        <svg viewBox="0 0 136 140">
+          <path d="M45 104v22q0 8 9 8h5M88 104v22q0 8 9 8h5" fill="none" stroke="#8A5228" stroke-width="7" stroke-linecap="round"/>
+          <path d="M22 54C4 46 8 14 36 13q32-9 66 0c28 1 32 33 14 41v48q0 9-9 9H31q-9 0-9-9Z" fill="#B87333"/>
+          <path d="M30 50C16 44 18 23 38 22q30-7 62 0c20 1 22 22 8 28v47q0 6-6 6H36q-6 0-6-6Z" fill="#FBE3B2"/>
+          <path d="M53 22q18-4 36 0l5 14q-7 9-14 2-4 11-12 3-8 5-12-4-7 2-7-6Z" fill="#F4B93C"/>
+          <circle cx="50" cy="66" r="5" fill="#38231A"/><circle cx="88" cy="66" r="5" fill="#38231A"/>
+          <path d="M61 73q8 9 16 0" fill="none" stroke="#38231A" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="41" cy="77" rx="7" ry="4.5" fill="#EE9C7A"/><ellipse cx="97" cy="77" rx="7" ry="4.5" fill="#EE9C7A"/>
+        </svg>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <div class="wrap">
     <div id="demoBanner" class="demo-banner" style="display: none;">
       目前為預覽模式。請於程式碼中填入你的 Google Apps Script 網址（API_URL）以載入真實資料。
     </div>
 
-    <div class="tabs" role="group" aria-label="切換書櫃">
-      <button class="tab" type="button" data-view="tools">工具</button>
-      <button class="tab" type="button" data-view="games">遊戲</button>
-    </div>
-
     <div class="controls">
-      <div id="filterPills" class="filter-pills"></div>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="搜尋工具名稱、簡介或負責人..." />
+      <div class="tabs" role="group" aria-label="切換工具或遊戲">
+        <button class="tab" type="button" data-view="tools">工具</button>
+        <button class="tab" type="button" data-view="games">遊戲</button>
       </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" aria-label="搜尋" />
+      </div>
+      <div id="filterPills" class="filter-pills"></div>
     </div>
 
-    <main id="bookshelfContainer">
-      <div class="state-message">正在整理書櫃...</div>
-    </main>
+    <main id="bookshelfContainer"></main>
   </div>
 
   <script>
@@ -488,12 +221,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getStatusClass(status) {
-      if (status.includes("開發") || status.includes("測試")) return "dev";
-      if (status.includes("停用") || status.includes("封存")) return "archived";
-      return "";
-    }
-
     async function loadTools() {
       if (!CONFIG.API_URL || CONFIG.API_URL.includes("請貼上")) {
         demoBanner.style.display = "block";
@@ -515,6 +242,8 @@
 
     function initUI() {
       toolsMessage = "";
+      const icons = assignIcons(allTools.map(t => ({ name: t.名稱, desc: t.簡介 })), "🧰 💡 🔧 ⭐ 🧭 📎 🪄");
+      allTools.forEach((t, i) => { t.icon = icons[i]; });
       render();
     }
 
@@ -524,7 +253,7 @@
       });
       const isGames = view === "games";
       pillsContainer.style.display = isGames ? "none" : "";
-      searchInput.placeholder = isGames ? "搜尋遊戲..." : "搜尋工具名稱、簡介或負責人...";
+      searchInput.placeholder = isGames ? "搜尋遊戲" : "搜尋工具";
       if (isGames) {
         renderGames();
       } else if (toolsMessage) {
@@ -547,15 +276,66 @@
         }
       }
       gamesFailed = !allGames;
+      if (allGames) {
+        const icons = assignIcons(allGames.map(g => ({ ...g, icon: isEmoji(g.cover) ? g.cover : "" })), "🎮 🕹️ 🎲 👾 🎯 🧩 🏆");
+        allGames.forEach((g, i) => { g.icon = icons[i]; });
+      }
       if (view === "games") render();
     }
 
-    const GAME_COLORS = ["#C86D51", "#7A8B6F", "#5B7B7A", "#8C6D8A", "#B07D3C", "#5F6F94"];
+    const TILES = ["#FFD9C7", "#CFEBC0", "#FFE08A", "#C9E4F7", "#F9CFDD", "#CFE0FF", "#D9D5F2", "#C5EAE3"];
 
-    function gameColor(name) {
-      let sum = 0;
-      for (const ch of name) sum += ch.codePointAt(0);
-      return GAME_COLORS[sum % GAME_COLORS.length];
+    // 書櫃只放一句話：取說明的第一句，太長就不顯示，不用「…」截斷
+    function shortDesc(desc) {
+      const first = String(desc || "").split(/[。！？!?\n]|\. /)[0].trim();
+      return first.length <= 14 ? first : "";
+    }
+
+    // 沒有圖的工具和遊戲，依名稱和說明裡的關鍵字自動配圖示。
+    // 越前面越優先；同一組有好幾個圖示時，會避開已經用過的。
+    const ICON_RULES = [
+      [/手搖|珍奶|飲料|bubble ?tea/i, "🧋 🥤 🍹"], [/排球|volley/i, "🏐"], [/籃球|basket/i, "🏀"], [/足球|soccer|football/i, "⚽"],
+      [/棒球|baseball/i, "⚾"], [/貪吃蛇|snake/i, "🐍"], [/磚塊|方塊|tetris|brick/i, "🧱 🧩"], [/西洋棋|象棋|圍棋|chess/i, "♟️"],
+      [/撲克|紙牌|卡牌|poker|card/i, "🃏"], [/麻將|mahjong/i, "🀄"], [/釣魚|fish/i, "🎣"], [/恐龍|dino/i, "🦖"], [/殭屍|鬼|zombie|ghost/i, "👻 🧟"],
+      [/太空|宇宙|星球|space/i, "🚀 🪐"], [/戰機|飛行|飛機|jet|flight|plane/i, "✈️ 🛩️"], [/機車|scooter|moto/i, "🛵 🏍️"], [/賽車|開車|racing|\bcar\b/i, "🏎️ 🚗"],
+      [/調度|號誌|紅綠燈/, "🚦"], [/捷運|地鐵|metro|subway/i, "🚇 🚉"], [/鐵道|鐵路|火車|列車|車站|高鐵|rail|train/i, "🚂 🚄 🚉 🚆"],
+      [/農場|莊園|牧場|種菜|farm/i, "🐮 🌾 🚜"], [/貓|cat\b/i, "🐱"], [/狗|dog/i, "🐶"], [/餐廳|料理|煮|cook/i, "🍳 🍜"], [/夜市/, "🏮"],
+      [/中藥|藥材|炮製|本草|\btcm\b/i, "🌿 🍵 🫚"], [/衛教|藥袋|仿單|leaflet/i, "📄 💊"], [/治療|therap/i, "🩺 💊"], [/調劑|藥局|藥師|處方|藥|pharm|drug|\brx\b/i, "💊 🧪 ⚕️ 💉"],
+      [/細胞|\bcells?\b/i, "🧫 🔬"], [/基因|dna|gene/i, "🧬"], [/實驗|化學|化工|製程|lab\b|chem/i, "🧪 ⚗️"], [/照護|長照|照顧|\bcare/i, "❤️‍🩹 🤝"], [/醫院|臨床|病人|護理|clinic/i, "🏥 🩺"],
+      [/文獻|論文|期刊|引用|literature|paper/i, "📚 🔖"], [/測驗|考試|題庫|quiz|exam/i, "📝 ✅"], [/筆記|note/i, "📒 ✏️"], [/學習|課程|教學|章節|講義|study|learn/i, "🎓 📖"],
+      [/通知|提醒|警示|notif|remind/i, "🔔 ⏰"], [/表單|問卷|form\b|survey/i, "📋 🗳️"], [/試算|報表|統計|圖表|數據|分析|chart|data/i, "📊 📈"], [/排班|行事曆|日曆|行程|預約|calendar|schedule/i, "🗓️ ⏰"],
+      [/記帳|帳務|費用|預算|薪資|價格|money|budget/i, "💰 🧾"], [/計算|換算|calc/i, "🧮"], [/庫存|倉庫|盤點|物品|stock/i, "📦"], [/信件|郵件|email|mail/i, "✉️ 📮"],
+      [/翻譯|語言|英文|日文|translat/i, "🗣️ 🔤"], [/圖片|照片|相片|image|photo/i, "🖼️ 📷"], [/影片|video/i, "🎬"], [/音樂|歌|music/i, "🎵 🎧"], [/pdf|文件|列印|合併/i, "📄 🖨️"],
+      [/地圖|景點|旅遊|旅行|map\b|travel/i, "🗺️ 🧭"], [/天氣|weather/i, "⛅"], [/搜尋|查詢|速查|search|quickref/i, "🔎"], [/日記|diary/i, "📔"], [/時間|計時|番茄鐘|timer/i, "⏱️"],
+      [/團隊|成員|會議|team|meeting/i, "👥 💬"], [/管理|整理|清單|list|manag/i, "🗂️ 📌"], [/產生|自動|generat|auto/i, "✨ ⚙️"], [/射擊|戰鬥|打仗|battle|shoot/i, "⚔️ 🎯"], [/冒險|探險|迷宮|adventure|maze/i, "🔦 🗝️"]
+    ];
+
+    // 名稱對得上的先挑，再看說明；都對不上就從備用圖示裡選一個
+    function assignIcons(entries, spares) {
+      const used = new Set(entries.map(e => e.icon).filter(Boolean));
+      return entries.map(({ name, desc, icon }) => {
+        if (icon) return icon;
+        const matched = [name, desc].flatMap(text =>
+          ICON_RULES.filter(([rule]) => rule.test(text || "")).flatMap(([, icons]) => icons.split(" ")));
+        const pool = [...matched, ...spares.split(" ")];
+        const pick = pool.find(i => !used.has(i)) || pool[0];
+        used.add(pick);
+        return pick;
+      });
+    }
+
+    function isEmoji(cover) {
+      return Boolean(cover) && !/[./]/.test(cover);
+    }
+
+    // 圖示底下墊兩個同色系的圓，位置依序變化，看起來比較像一張圖
+    function picture(icon, index, image) {
+      const spots = [["12%", "88%", "92%", "8%"], ["90%", "85%", "8%", "15%"], ["50%", "115%", "85%", "5%"], ["5%", "20%", "95%", "95%"]][index % 4];
+      return `
+        <div class="pic" aria-hidden="true" style="--tile: ${TILES[index % TILES.length]}; --x1: ${spots[0]}; --y1: ${spots[1]}; --x2: ${spots[2]}; --y2: ${spots[3]}">
+          <span>${escapeHtml(icon)}</span>
+          ${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+        </div>`;
     }
 
     function renderGames() {
@@ -576,28 +356,42 @@
 
     function gameShelf(title, games) {
       if (games.length === 0) return "";
+      return section(title, games.map(g => `
+        <a class="item" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer">
+          ${picture(g.icon, allGames.indexOf(g), isEmoji(g.cover) ? "" : g.cover)}
+          <div>
+            <h3>${escapeHtml(g.name)}</h3>
+            ${shortDesc(g.desc) ? `<p>${escapeHtml(shortDesc(g.desc))}</p>` : ""}
+            <div class="small">作者：${escapeHtml(g.author)}</div>
+          </div>
+        </a>`));
+    }
+
+    function section(title, items) {
       return `
         <section class="shelf-section">
-          <div class="shelf-header">
-            <h2 class="shelf-title">${escapeHtml(title)}</h2>
-            <span class="shelf-count">${games.length}</span>
-          </div>
-          <div class="shelf-grid game-grid">
-            ${games.map(g => `
-              <a class="game-card" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer"
-                 style="--book-color: ${gameColor(g.name)}">
-                <div class="game-cover">
-                  <span aria-hidden="true">${escapeHtml([...g.name][0])}</span>
-                  ${g.cover ? `<img src="${escapeHtml(g.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
-                </div>
-                <div class="game-info">
-                  <h3>${escapeHtml(g.name)}</h3>
-                  <div class="game-author">作者：${escapeHtml(g.author)}</div>
-                  ${g.desc ? `<p>${escapeHtml(g.desc)}</p>` : ""}
-                </div>
-              </a>`).join("")}
-          </div>
+          <h2 class="shelf-title">${escapeHtml(title)}</h2>
+          <div class="list">${items.join("")}</div>
         </section>`;
+    }
+
+    function toolItem(tool) {
+      const status = String(tool.狀態 || "已上線").trim();
+      const isOnline = status === "已上線";
+      const tag = isOnline ? "a" : "div";
+      const attrs = isOnline
+        ? `href="${escapeHtml(tool.網址)}" target="_blank" rel="noopener noreferrer"`
+        : `aria-disabled="true"`;
+      const small = [isOnline ? "" : status, tool.平台, tool.負責人].filter(Boolean).join("，");
+      return `
+        <${tag} class="item ${isOnline ? "" : "is-disabled"}" ${attrs}>
+          ${picture(tool.icon, allTools.indexOf(tool))}
+          <div>
+            <h3>${escapeHtml(tool.名稱)}</h3>
+            ${tool.簡介 ? `<p>${escapeHtml(tool.簡介)}</p>` : ""}
+            ${small ? `<div class="small">${escapeHtml(small)}</div>` : ""}
+          </div>
+        </${tag}>`;
     }
 
     function renderPills() {
@@ -643,45 +437,9 @@
         return acc;
       }, {});
 
-      container.innerHTML = Object.entries(grouped).map(([category, items]) => `
-        <section class="shelf-section">
-          <div class="shelf-header">
-            <h2 class="shelf-title">${escapeHtml(category)}</h2>
-            <span class="shelf-count">${items.length}</span>
-          </div>
-          <div class="shelf-grid">
-            ${items.map(item => {
-              const statusText = (item.狀態 || "已上線").trim();
-              const isOnline = statusText === "已上線";
-              const tag = isOnline ? "a" : "div";
-              const linkAttrs = isOnline
-                ? `href="${escapeHtml(item.網址)}" target="_blank" rel="noopener noreferrer"`
-                : `aria-disabled="true"`;
-
-              return `
-              <${tag} class="book-card ${isOnline ? "" : "is-disabled"}"
-                 ${linkAttrs}
-                 style="--book-color: ${escapeHtml(item.色系 || '#C86D51')}">
-                <div>
-                  <div class="book-top">
-                    <div class="book-name">${escapeHtml(item.名稱)}</div>
-                    ${item.平台 ? `<span class="badge-platform">${escapeHtml(item.平台)}</span>` : ""}
-                  </div>
-                  <p class="book-desc">${escapeHtml(item.簡介 || "無簡介")}</p>
-                </div>
-                <div class="book-meta">
-                  <span class="status-tag">
-                    <span class="status-dot ${getStatusClass(statusText)}"></span>
-                    ${escapeHtml(statusText)}
-                  </span>
-                  <span>${escapeHtml(item.負責人 || "")}</span>
-                </div>
-              </${tag}>
-              `;
-            }).join("")}
-          </div>
-        </section>
-      `).join("");
+      container.innerHTML = Object.entries(grouped)
+        .map(([category, items]) => section(category, items.map(toolItem)))
+        .join("");
     }
 
     searchInput.addEventListener("input", render);

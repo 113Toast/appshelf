@@ -4,15 +4,16 @@
 # 別人做的遊戲，再加上「| 作者」，就會放到「收藏的」（名稱可以留空，不知道作者就寫「未知」）：
 # https://example.com/ | | 作者名字
 # 抓不到封面或簡介時可以自己補，完整格式是：網址 | 名稱 | 作者 | 封面 | 簡介
-https://night-market-brawl.imtoast.workers.dev/ | | | covers/night-market-brawl.webp
-https://manor-diary.imtoast.workers.dev/ | | | covers/manor-diary.webp | 爺爺退休去環島，把整座農場留給你。種菜、養牛、接訂單，慢慢把莊園經營起來。
+# 封面可以是圖片，也可以只放一個表情符號；簡介請控制在 14 個字以內。
+https://night-market-brawl.imtoast.workers.dev/ | | | covers/night-market-brawl.webp | 搖飲料、炸雞排
+https://manor-diary.imtoast.workers.dev/ | | | covers/manor-diary.webp | 接手爺爺的農場
 
-https://taipei-gta.vercel.app/ | 臺北狂飆 | aicodewithme
-https://station-yard.vercel.app/ | 準點！鐵道調度員 | 未知
-https://www.samaote.com/game/55man/ | 55 MAN 手搖飲模擬器 | Sam Aoteman
-https://dawn-fog-ce10.taiwanrailwaysimulation.workers.dev/?v=1.413 | 台灣鐵道模擬 | 未知
-https://www.sunnu.co/pages/map?game=rally&r=1879 | 孫女冷門地圖 Rally | 孫女 SUNNÜ
-https://taipei-main-station.pages.dev/ | 台北車站 BL12 月台漫遊 | 未知
-https://railisland.tw/ | 軌島 | 未知
-https://jetsim-3do.pages.dev/ | | 未知
-https://enyu913-3dvolleyball.static.hf.space/index.html | VOLLEYBALL 3D 排球 | Enyu Chen
+https://taipei-gta.vercel.app/ | 臺北狂飆 | aicodewithme | 🛵 | 騎機車闖蕩台北
+https://station-yard.vercel.app/ | 準點！鐵道調度員 | 未知 | 🚦 | 決定列車進哪個月台
+https://www.samaote.com/game/55man/ | 55 MAN | Sam Aoteman | 🥤 | 做 33 杯手搖飲
+https://dawn-fog-ce10.taiwanrailwaysimulation.workers.dev/?v=1.413 | 台灣鐵道模擬 | 未知 | 🚂 | 自己開台灣的火車
+https://www.sunnu.co/pages/map?game=rally&r=1879 | 孫女冷門地圖 Rally | 孫女 SUNNÜ | 🗺️ | 台灣冷門景點地圖
+https://taipei-main-station.pages.dev/ | 台北車站月台漫遊 | 未知 | 🔦 | 末班車後的月台探險
+https://railisland.tw/ | 軌島 | 未知 | 🚉 | 台灣列車即時地圖
+https://jetsim-3do.pages.dev/ | | 未知 | ✈️ | 開戰機，打空戰
+https://enyu913-3dvolleyball.static.hf.space/index.html | VOLLEYBALL | Enyu Chen | 🏐 | 沙灘和室內排球對戰
