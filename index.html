@@ -376,6 +376,12 @@
       overflow-wrap: anywhere;
     }
 
+    .game-author {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      overflow-wrap: anywhere;
+    }
+
     .game-info p {
       font-size: 0.8rem;
       line-height: 1.5;
@@ -556,15 +562,23 @@
         return;
       }
       const keyword = searchInput.value.trim().toLowerCase();
-      const games = allGames.filter(g => `${g.name} ${g.desc}`.toLowerCase().includes(keyword));
+      const games = allGames.filter(g => `${g.name} ${g.desc} ${g.author || ""}`.toLowerCase().includes(keyword));
       if (games.length === 0) {
         container.innerHTML = `<div class="state-message">${allGames.length ? "找不到符合條件的遊戲。" : "還沒有遊戲。"}</div>`;
         return;
       }
-      container.innerHTML = `
+      const mine = games.filter(g => !g.author);
+      const collected = games.filter(g => g.author);
+      const mineTitle = allGames.some(g => g.author) ? "我做的" : "遊戲";
+      container.innerHTML = gameShelf(mineTitle, mine) + gameShelf("收藏的", collected);
+    }
+
+    function gameShelf(title, games) {
+      if (games.length === 0) return "";
+      return `
         <section class="shelf-section">
           <div class="shelf-header">
-            <h2 class="shelf-title">遊戲</h2>
+            <h2 class="shelf-title">${escapeHtml(title)}</h2>
             <span class="shelf-count">${games.length}</span>
           </div>
           <div class="shelf-grid game-grid">
@@ -577,6 +591,7 @@
                 </div>
                 <div class="game-info">
                   <h3>${escapeHtml(g.name)}</h3>
+                  ${g.author ? `<div class="game-author">作者：${escapeHtml(g.author)}</div>` : ""}
                   ${g.desc ? `<p>${escapeHtml(g.desc)}</p>` : ""}
                 </div>
               </a>`).join("")}

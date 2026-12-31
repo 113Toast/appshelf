@@ -112,7 +112,7 @@ def linked_games(old):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        url, _, custom = (part.strip() for part in line.partition("|"))
+        url, custom, author, *_ = [part.strip() for part in line.split("|")] + ["", ""]
         if not http_url(url):
             print(f"略過不是網址的一行：{line}", file=sys.stderr)
             continue
@@ -126,6 +126,8 @@ def linked_games(old):
             print(f"讀不到 {url}：{err}", file=sys.stderr)
             entry = {k: old.get(url, {}).get(k, "") for k in ("name", "desc", "cover")}
         entry["name"] = custom or entry["name"] or urllib.parse.urlsplit(url).hostname
+        if author:  # 有寫作者代表是別人做的，書櫃會放在「收藏的」
+            entry["author"] = author
         yield {"url": url, **entry}
 
 
