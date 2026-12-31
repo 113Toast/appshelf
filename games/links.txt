@@ -1,0 +1,5 @@
+# 已經有網址的遊戲：一行貼一個網址就好，名稱和簡介會自動抓。
+# 想自己取名的話，在網址後面加上「| 名稱」，例如：
+# https://example.com/ | 我的遊戲
+https://night-market-brawl.imtoast.workers.dev/
+https://manor-diary.imtoast.workers.dev/

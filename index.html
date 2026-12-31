@@ -298,6 +298,95 @@
       font-size: 0.95rem;
     }
 
+    /* 工具／遊戲切換 */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 20px;
+      background: var(--border);
+      border-radius: 12px;
+      max-width: 360px;
+    }
+
+    .tab {
+      flex: 1;
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-sub);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .tab:focus-visible, .game-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* 遊戲卡片 */
+    .game-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .game-cover {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      background: var(--book-color);
+      color: #FFF;
+      font-size: 2.6rem;
+      font-weight: 700;
+    }
+
+    .game-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .game-info { padding: 10px 12px 12px; }
+
+    .game-info h3 {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .game-info p {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-sub);
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     .demo-banner {
       background: #FDF3EE;
       border: 1px solid #F0D2C5;
@@ -327,6 +416,11 @@
       目前為預覽模式。請於程式碼中填入你的 Google Apps Script 網址（API_URL）以載入真實資料。
     </div>
 
+    <div class="tabs" role="group" aria-label="切換書櫃">
+      <button class="tab" type="button" data-view="tools">工具</button>
+      <button class="tab" type="button" data-view="games">遊戲</button>
+    </div>
+
     <div class="controls">
       <div id="filterPills" class="filter-pills"></div>
       <div class="search-box">
@@ -344,7 +438,12 @@
     const CONFIG = {
       API_URL: "https://script.google.com/macros/s/AKfycbxL3Tb0ZS4IfP9M8cXK2TvZUaOVzNfU8qARLI91sygtzzV2VQOzZ06rX1WQCIzwgjYFlQ/exec",
       // 選填：貼上共用試算表網址，網頁右上角會顯示「編輯試算表」按鈕
-      SHEET_EDIT_URL: ""
+      SHEET_EDIT_URL: "",
+      // 遊戲清單由 GitHub Actions 自動產生；先讀最新版，讀不到再讀網站上的版本
+      GAMES_URLS: [
+        "https://raw.githubusercontent.com/113Toast/appshelf/main/games/games.json",
+        "./games/games.json"
+      ]
     };
     // =========================================
 
@@ -357,6 +456,10 @@
 
     let allTools = [];
     let activeCategory = "全部";
+    let allGames = null;      // null 代表還在讀取
+    let gamesFailed = false;
+    let toolsMessage = `<div class="state-message">正在整理書櫃...</div>`;
+    let view = location.hash === "#games" ? "games" : "tools";
 
     const container = document.getElementById("bookshelfContainer");
     const pillsContainer = document.getElementById("filterPills");
@@ -397,13 +500,88 @@
         allTools = await res.json();
         initUI();
       } catch (err) {
-        container.innerHTML = `<div class="state-message">讀取失敗，請確認 Apps Script 已部署為「所有人」皆可存取。<br><small>${escapeHtml(err.message)}</small></div>`;
+        toolsMessage = `<div class="state-message">讀取失敗，請確認 Apps Script 已部署為「所有人」皆可存取。<br><small>${escapeHtml(err.message)}</small></div>`;
+        render();
       }
     }
 
     function initUI() {
-      renderPills();
-      renderShelves();
+      toolsMessage = "";
+      render();
+    }
+
+    function render() {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.setAttribute("aria-pressed", String(tab.dataset.view === view));
+      });
+      const isGames = view === "games";
+      pillsContainer.style.display = isGames ? "none" : "";
+      searchInput.placeholder = isGames ? "搜尋遊戲..." : "搜尋工具名稱、簡介或負責人...";
+      if (isGames) {
+        renderGames();
+      } else if (toolsMessage) {
+        container.innerHTML = toolsMessage;
+      } else {
+        renderPills();
+        renderShelves();
+      }
+    }
+
+    async function loadGames() {
+      for (const url of CONFIG.GAMES_URLS) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          allGames = await res.json();
+          break;
+        } catch (err) {
+          console.log("遊戲清單讀取失敗:", url, err);
+        }
+      }
+      gamesFailed = !allGames;
+      if (view === "games") render();
+    }
+
+    const GAME_COLORS = ["#C86D51", "#7A8B6F", "#5B7B7A", "#8C6D8A", "#B07D3C", "#5F6F94"];
+
+    function gameColor(name) {
+      let sum = 0;
+      for (const ch of name) sum += ch.codePointAt(0);
+      return GAME_COLORS[sum % GAME_COLORS.length];
+    }
+
+    function renderGames() {
+      if (!allGames) {
+        container.innerHTML = `<div class="state-message">${gamesFailed ? "遊戲清單讀取失敗，請稍後再試。" : "正在整理遊戲..."}</div>`;
+        return;
+      }
+      const keyword = searchInput.value.trim().toLowerCase();
+      const games = allGames.filter(g => `${g.name} ${g.desc}`.toLowerCase().includes(keyword));
+      if (games.length === 0) {
+        container.innerHTML = `<div class="state-message">${allGames.length ? "找不到符合條件的遊戲。" : "還沒有遊戲。"}</div>`;
+        return;
+      }
+      container.innerHTML = `
+        <section class="shelf-section">
+          <div class="shelf-header">
+            <h2 class="shelf-title">遊戲</h2>
+            <span class="shelf-count">${games.length}</span>
+          </div>
+          <div class="shelf-grid game-grid">
+            ${games.map(g => `
+              <a class="game-card" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer"
+                 style="--book-color: ${gameColor(g.name)}">
+                <div class="game-cover">
+                  <span aria-hidden="true">${escapeHtml([...g.name][0])}</span>
+                  ${g.cover ? `<img src="${escapeHtml(g.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+                </div>
+                <div class="game-info">
+                  <h3>${escapeHtml(g.name)}</h3>
+                  ${g.desc ? `<p>${escapeHtml(g.desc)}</p>` : ""}
+                </div>
+              </a>`).join("")}
+          </div>
+        </section>`;
     }
 
     function renderPills() {
@@ -490,8 +668,18 @@
       `).join("");
     }
 
-    searchInput.addEventListener("input", renderShelves);
+    searchInput.addEventListener("input", render);
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        view = tab.dataset.view;
+        searchInput.value = "";
+        history.replaceState(null, "", view === "games" ? "#games" : location.pathname + location.search);
+        render();
+      });
+    });
+    render();
     loadTools();
+    loadGames();
 
     // 註冊 PWA Service Worker
     if ("serviceWorker" in navigator) {
