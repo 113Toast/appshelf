@@ -445,6 +445,8 @@
       API_URL: "https://script.google.com/macros/s/AKfycbxL3Tb0ZS4IfP9M8cXK2TvZUaOVzNfU8qARLI91sygtzzV2VQOzZ06rX1WQCIzwgjYFlQ/exec",
       // 選填：貼上共用試算表網址，網頁右上角會顯示「編輯試算表」按鈕
       SHEET_EDIT_URL: "",
+      // 沒寫作者的遊戲都算是這個人做的
+      OWNER: "Toast",
       // 遊戲清單由 GitHub Actions 自動產生；先讀最新版，讀不到再讀網站上的版本
       GAMES_URLS: [
         "https://raw.githubusercontent.com/113Toast/appshelf/main/games/games.json",
@@ -536,9 +538,9 @@
     async function loadGames() {
       for (const url of CONFIG.GAMES_URLS) {
         try {
-          const res = await fetch(url);
+          const res = await fetch(url, { cache: "no-cache" });
           if (!res.ok) continue;
-          allGames = await res.json();
+          allGames = (await res.json()).map(g => ({ ...g, author: g.author || CONFIG.OWNER }));
           break;
         } catch (err) {
           console.log("遊戲清單讀取失敗:", url, err);
@@ -562,15 +564,14 @@
         return;
       }
       const keyword = searchInput.value.trim().toLowerCase();
-      const games = allGames.filter(g => `${g.name} ${g.desc} ${g.author || ""}`.toLowerCase().includes(keyword));
+      const games = allGames.filter(g => `${g.name} ${g.desc} ${g.author}`.toLowerCase().includes(keyword));
       if (games.length === 0) {
         container.innerHTML = `<div class="state-message">${allGames.length ? "找不到符合條件的遊戲。" : "還沒有遊戲。"}</div>`;
         return;
       }
-      const mine = games.filter(g => !g.author);
-      const collected = games.filter(g => g.author);
-      const mineTitle = allGames.some(g => g.author) ? "我做的" : "遊戲";
-      container.innerHTML = gameShelf(mineTitle, mine) + gameShelf("收藏的", collected);
+      const mine = games.filter(g => g.author === CONFIG.OWNER);
+      const collected = games.filter(g => g.author !== CONFIG.OWNER);
+      container.innerHTML = gameShelf("我做的", mine) + gameShelf("收藏的", collected);
     }
 
     function gameShelf(title, games) {
@@ -591,7 +592,7 @@
                 </div>
                 <div class="game-info">
                   <h3>${escapeHtml(g.name)}</h3>
-                  ${g.author ? `<div class="game-author">作者：${escapeHtml(g.author)}</div>` : ""}
+                  <div class="game-author">作者：${escapeHtml(g.author)}</div>
                   ${g.desc ? `<p>${escapeHtml(g.desc)}</p>` : ""}
                 </div>
               </a>`).join("")}
