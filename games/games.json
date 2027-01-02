@@ -1,5 +1,13 @@
 [
   {
+    "url": "https://hogwarts.muinos.dev/",
+    "name": "霍格華茲城堡",
+    "desc": "逛魔法城堡、騎掃帚",
+    "cover": "covers/hogwarts.webp",
+    "author": "未知",
+    "added": "2027-01-02"
+  },
+  {
     "url": "https://www.samaote.com/game/55man/",
     "name": "55 MAN",
     "desc": "做 33 杯手搖飲",
