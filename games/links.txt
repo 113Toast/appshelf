@@ -18,3 +18,5 @@ https://taipei-main-station.pages.dev/ | 台北車站月台漫遊 | 未知 | cov
 https://railisland.tw/ | 軌島 | 未知 | covers/railisland.webp | 台灣列車即時地圖
 https://jetsim-3do.pages.dev/ | | 未知 | covers/jetsim.webp | 開戰機，打空戰
 https://enyu913-3dvolleyball.static.hf.space/index.html | VOLLEYBALL | Enyu Chen | covers/volleyball.webp | 沙灘和室內排球對戰
+
+https://hogwarts.muinos.dev/ | 霍格華茲城堡 | 未知 | covers/hogwarts.webp | 逛魔法城堡、騎掃帚
